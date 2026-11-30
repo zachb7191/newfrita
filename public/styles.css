@@ -1050,7 +1050,7 @@ body.photos-bg .page-main { min-height: calc(100vh - 80px); }
 
 @media (max-width: 900px) {
   .header-inner { height: 54px; padding: 0 16px; }
-  .announcement-item { white-space: normal; margin: 0 4px; }
+  .announcement-item { white-space: normal; display: block; margin: 0; }
   .page-main { padding: 30px 16px 70px; }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px 20px; padding: 40px 22px 30px; }
 
@@ -1101,9 +1101,15 @@ body.photos-bg .page-main { min-height: calc(100vh - 80px); }
   .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
   .contact-address a { display: inline-block; padding: 8px 0; }
 
-  /* These sit inline inside a sentence, one per line. Full 44px height would
-     add ~66px to an already tall banner, so they get a roomy 36px instead. */
-  .announcement-links a { display: inline-block; padding: 8px 6px; }
+  /* The touch area is an invisible overlay rather than padding. Padding on an
+     inline-block link inflates the whole line box, which pushed the wrapped
+     banner lines ~16px apart each. */
+  .announcement-links a { position: relative; padding: 0 2px; }
+  .announcement-links a::after {
+    content: "";
+    position: absolute;
+    inset: -6px -10px;
+  }
 
   a, button { -webkit-tap-highlight-color: rgba(41, 184, 229, 0.18); }
 }
